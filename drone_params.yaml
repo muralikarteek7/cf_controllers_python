@@ -1,0 +1,93 @@
+crazyflie_controller:
+
+  # Physical parameters (Crazyflie 2.1 typical values)
+  mass: 0.027        # kg
+  arm_length: 0.046  # meters
+  Ixx: 1.43e-5       # kg*m^2
+  Iyy: 1.43e-5       # kg*m^2
+  Izz: 2.89e-5       # kg*m^2
+
+  # Thrust / motor
+  HOVER_THRUST_CF: 42000  
+  K_THRUST: 0.000081
+  max_thrust: 0.4  
+  min_thrust: 0.0
+  max_total_thrust: 1.6  # N (4 motors)
+  thrust_coefficient: 1.91e-8
+  torque_coefficient: 2.6e-9
+
+  # Limits
+  max_roll: 0.5      # rad
+  max_pitch: 0.5     # rad
+  max_yaw_rate: 6.0  # rad/s
+  max_velocity: 1.0  # m/s
+  max_acceleration: 6.0  # m/s^2
+
+  #environment
+  num_gates: 4
+  iterations: 10
+  gravity: 9.81      # m/s^2
+
+
+  vicon:
+    ip: "192.168.1.2"
+    subject_name: "karteek_drone"
+    timestep: 0.005 
+
+  crazyflie:
+    uri: "radio://0/80/2M"
+    use_vicon: true    # true -> use Vicon poses, false -> use simulator odometry
+    sim_time: 20
+    buffer_size: 100
+    log_timestep: 0.1
+    mode: "hover" # "hover" or "trajectory" 
+  
+  trajectory:
+    avg_velocity: 0.4  # m/s
+    timestep: 0.01
+
+  #kalman filter
+  kalman:
+    timestep: 0.005    # 200 Hz
+    position_stddev: 0.005
+    velocity_stddev: 0.05
+    attitude_stddev: 0.01
+    angle_rate_stddev: 0.1
+    accel_stddev: 0.1
+
+  state:
+    acc_z_init: 2.5  # m/s^2
+    vec_z_init: 0.0  # m/s^2
+
+
+  
+  # MPC parameters
+  mpc:
+    horizon_steps: 20
+    timestep: 0.001    # 20 Hz
+    weight_position: 10.0
+    weight_velocity: 5.0
+    weight_acceleration: 1.0
+    weight_input: 0.1
+
+  # PID controller (for yaw rate)
+  pid:
+    timestep: 0.001    # 100 Hz
+    kp_xy: 2.3 #2.3
+    ki_xy: 0 #0
+    kd_xy: 2 #2.6
+    integrator_limit_xy: 0.5
+    kp_z: 3.05  #3.05
+    ki_z: 0.4  #00.4
+    kd_z: 2.15  #2.15
+    integrator_limit_z: 0.5
+
+
+  yaw_pid:
+    timestep: 0.005
+    kp: 0.15 #0.15
+    ki: 0
+    kd: 0.4 #0.05
+    integrator_limit: 0.5
+
+
